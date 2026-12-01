@@ -1,0 +1,666 @@
+:root {
+    --bg-white: #ffffff;
+    --bg-soft: #f0f9ff;
+    --primary-blue: #0284c7;
+    --dark-blue: #0369a1;
+    --primary-green: #10b981;
+    --dark-green: #059669;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--bg-white);
+    border-bottom: 2px solid var(--border-color);
+    padding: 0.9rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.6rem;
+    color: var(--primary-blue);
+    cursor: pointer;
+}
+
+.logo strong {
+    color: var(--primary-green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-btn:hover {
+    background: var(--bg-soft);
+    color: var(--primary-blue);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+/* CONTAINER & TABS */
+.container {
+    max-width: 1320px;
+    margin: 2rem auto;
+    padding: 0 20px;
+    min-height: 80vh;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO SECTION */
+.hero-card {
+    background: var(--bg-white);
+    border-radius: 18px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.badge {
+    background: #dcfce7;
+    color: var(--dark-green);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.hero-text h1 {
+    font-size: 2.3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+}
+
+.hero-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+    font-size: 1.05rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--bg-soft);
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.floating-stat {
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-left: 4px solid var(--primary-green);
+}
+
+.floating-stat i {
+    font-size: 1.8rem;
+    color: var(--primary-green);
+}
+
+.floating-stat span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* FEATURES & REFERENCES */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.feature-box {
+    background: white;
+    padding: 1.8rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow);
+}
+
+.icon-blue { font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem; }
+.icon-green { font-size: 2rem; color: var(--primary-green); margin-bottom: 1rem; }
+
+.references-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 14px;
+    border-left: 5px solid var(--primary-blue);
+    box-shadow: var(--shadow);
+    margin-top: 2rem;
+}
+
+.references-section h2 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.ref-list {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+}
+
+.ref-list li {
+    margin-bottom: 0.6rem;
+}
+
+.ref-list a {
+    color: var(--dark-green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ref-list a:hover {
+    text-decoration: underline;
+}
+
+/* ANATOMİ & FİZYOLOJİ KARTLARI */
+.section-header {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    padding: 1.8rem 2rem;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.sub-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.sub-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--primary-blue);
+    background: white;
+    color: var(--primary-blue);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sub-btn.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.medical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 1.8rem;
+}
+
+.med-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.med-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.med-body {
+    padding: 1.6rem;
+}
+
+.tag-blue, .tag-green {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+}
+
+.tag-blue { background: #e0f2fe; color: var(--dark-blue); }
+.tag-green { background: #dcfce7; color: var(--dark-green); }
+
+.med-body h3 {
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+}
+
+.med-body ul {
+    margin: 0.8rem 0 1rem 1.2rem;
+    color: var(--text-muted);
+}
+
+.med-body li {
+    margin-bottom: 0.4rem;
+}
+
+.clinical-note {
+    background: #f0fdf4;
+    border-left: 4px solid var(--primary-green);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: #065f46;
+}
+
+/* 3D CANLI GÖSTERİM STÜDYOSU */
+.studio-3d-wrapper {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.5rem;
+}
+
+.canvas-panel, .inspector-panel {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.canvas-toolbar {
+    background: #0f172a;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.live-badge {
+    color: #34d399;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.organ-quick-select {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.organ-quick-select button {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.organ-quick-select button:hover {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.reset-cam-btn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+#three-body-container {
+    width: 100%;
+    height: 540px;
+    background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+    cursor: grab;
+}
+
+.canvas-help {
+    background: #f1f5f9;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.isolated-organ-box {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.iso-header {
+    background: var(--bg-soft);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+}
+
+.iso-hint {
+    color: var(--dark-green);
+    font-size: 0.8rem;
+}
+
+#three-organ-container {
+    width: 100%;
+    height: 230px;
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+    cursor: grab;
+}
+
+.organ-details-card {
+    padding: 1.4rem;
+}
+
+.latin-sub {
+    color: var(--primary-green);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+.organ-details-card h4 {
+    margin: 1rem 0 0.5rem 0;
+    color: var(--primary-blue);
+}
+
+.terms-list {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+}
+
+.terms-list li {
+    margin-bottom: 0.45rem;
+}
+
+/* SINAV SİSTEMİ */
+.quiz-box {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hidden { display: none !important; }
+
+.quiz-setup-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.quiz-setup-header i {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.setup-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.range-wrapper input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary-blue);
+}
+
+.range-val {
+    background: var(--bg-soft);
+    color: var(--primary-blue);
+    padding: 6px 14px;
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.control-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+}
+
+.start-exam-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.1rem;
+    padding: 14px;
+}
+
+.quiz-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.q-timer {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 1.5rem 0;
+}
+
+.option-btn {
+    text-align: left;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-blue);
+    background: var(--bg-soft);
+}
+
+.option-btn.selected {
+    border-color: var(--primary-green);
+    background: #dcfce7;
+    font-weight: 600;
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+}
+
+.btn-finish {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.result-summary {
+    text-align: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.result-icon {
+    font-size: 3rem;
+    color: var(--primary-green);
+}
+
+.score-circle {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin: 1rem 0;
+}
+
+.review-item {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    margin-top: 3rem;
+}
+
+@media (max-width: 900px) {
+    .hero-card, .studio-3d-wrapper, .features-grid, .medical-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioCheck | Tıp & Hemşirelik Anatomi ve Fizyoloji Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js (3D İnsan Vücudu ve Organ Motoru) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- İkonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ (5 Ayrı Sekme) -->
+    <header class="navbar">
+        <div class="logo" onclick="switchTab('biocheck')">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>Bio<strong>Check</strong></span>
+        </div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-tab="biocheck"><i class="fa-solid fa-house-medical"></i> BioCheck</button>
+            <button class="nav-btn" data-tab="anatomi"><i class="fa-solid fa-bone"></i> Anatomi</button>
+            <button class="nav-btn" data-tab="fizyoloji"><i class="fa-solid fa-dna"></i> Fizyoloji</button>
+            <button class="nav-btn" data-tab="canli"><i class="fa-solid fa-cube"></i> Canlı Gösterim (3D)</button>
+            <button class="nav-btn" data-tab="sinav"><i class="fa-solid fa-stethoscope"></i> Soru & Cevap</button>
+        </nav>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="container">
+
+        <!-- 1. SEKME: BIOCHECK (TANITIM VE KAYNAKLAR) -->
+        <section id="tab-biocheck" class="tab-content active">
+            <div class="hero-card">
+                <div class="hero-text">
+                    <span class="badge">Tıp & Hemşirelik Akademik Eğitim Portalı</span>
+                    <h1>İnsan Vücudunun Mimarisini ve İşleyişini Keşfedin</h1>
+                    <p>
+                        <strong>BioCheck</strong>; Tıp Fakültesi ve Hemşirelik bölümü öğrencilerinin vize ve final sınavlarına 
+                        eksiksiz hazırlanabilmesi için tasarlanmış yeni nesil bir interaktif eğitim platformudur. 
+                        Makroskobik ve mikroskobik anatomiden hücresel fizyolojiye kadar klinik düzeyde detaylı ders notları, 
+                        gerçek zamanlı <strong>3D Anatomik Atlas</strong> ve <strong>500 soruluk akıllı sınav motoru</strong> ile öğrenmeyi kalıcı hale getirin.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="switchTab('canli')"><i class="fa-solid fa-vr-cardboard"></i> 3D Vücudu İncele</button>
+                        <button class="btn-secondary" onclick="switchTab('sinav')"><i class="fa-solid fa-pen-to-square"></i> Deneme Sınavı Başlat</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Tıbbi Eğitim ve Anatomi">
+                    <div class="floating-stat">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <div>
+                            <strong>500+ Klinik Soru</strong>
+                            <span>Vize & Final Uyumlu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Özellik Kartları -->
+            <div class="features-grid">
+                <div class="feature-box" onclick="switchTab('anatomi')">
+                    <i class="fa-solid fa-lungs icon-blue"></i>
+                    <h3>Sistematik Anatomi</h3>
+                    <p>Latince terminoloji (Terminologia Anatomica), kemik, kas, dolaşım ve sinir sistemlerinin topografik analizi.</p>
+                </div>
+                <div class="feature-box" onclick="switchTab('fizyoloji')">
+                    <i class="fa-solid fa-wave-square icon-green"></i>
+                    <h3>Klinik Fizyoloji</h3>
+                    <p>Homeostazi, aksiyon potansiyeli, kardiyak siklus, nefron filtrasyonu ve endokrin geri bildirim mekanizmaları.</p>
+                </div>
+                <div class="feature-box" onclick="switchTab('canli')">
+                    <i class="fa-solid fa-street-view icon-blue"></i>
+                    <h3>İnteraktif 3D Gösterim</h3>
+                    <p>360° döndürülebilir insan modeli üzerinde organlara tıklayarak izole 3D organ modelini ve klinik terimleri inceleyin.</p>
+                </div>
+            </div>
+
+            <!-- AKADEMİK KAYNAKLAR BÖLÜMÜ (İstenen Linkler) -->
+            <div class="references-section">
+                <h2><i class="fa-solid fa-book-medical"></i> Akademik Kaynakça ve Referans Veritabanları</h2>
+                <p>Bu platformdaki tıbbi içerikler, terminoloji ve fizyolojik parametreler aşağıdaki uluslararası akademik kaynaklar analiz edilerek hazırlanmıştır:</p>
+                <ul class="ref-list">
+                    <li>
+                        <strong>Gray's Anatomy for Students (Drake, Vogl, Mitchell):</strong> 
+                        <a href="https://www.elsevier.com/books/grays-anatomy-for-students/drake/978-0-323-39304-1" target="_blank">Elsevier Klinik Anatomi Kaynağı</a>
+                    </li>
+                    <li>
+                        <strong>Guyton and Hall Textbook of Medical Physiology:</strong> 
+                        <a href="https://www.elsevier.com/books/guyton-and-hall-textbook-of-medical-physiology/hall/978-0-323-59712-8" target="_blank">Tıbbi Fizyoloji Referans Kitabı</a>
+                    </li>
+                    <li>
+                        <strong>OpenStax Anatomy and Physiology (Rice University):</strong> 
+                        <a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank">https://openstax.org/details/books/anatomy-and-physiology-2e</a>
+                    </li>
+                    <li>
+                        <strong>NCBI / PubMed (National Library of Medicine):</strong> 
+                        <a href="https://www.ncbi.nlm.nih.gov/books/NBK538510/" target="_blank">https://www.ncbi.nlm.nih.gov/books/</a>
+                    </li>
+                    <li>
+                        <strong>Terminologia Anatomica (IFAA - Uluslararası Anatomik Terminoloji):</strong> 
+                        <a href="https://fipat.library.dal.ca/ta2/" target="_blank">https://fipat.library.dal.ca/ta2/</a>
+                    </li>
+                    <li>
+                        <strong>Kenhub Human Anatomy & Histology Atlas:</strong> 
+                        <a href="https://www.kenhub.com/en/library/anatomy/human-anatomy" target="_blank">https://www.kenhub.com/en/library/anatomy/human-anatomy</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. SEKME: ANATOMİ (DETAYLI TIP/HEMŞİRELİK DERS NOTLARI) -->
+        <section id="tab-anatomi" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-bone"></i> Sistematik ve Topografik İnsan Anatomisi</h2>
+                <p>Vize ve finallerde en çok sorulan anatomik düzlemler, yapılar ve klinik korelasyonlar.</p>
+            </div>
+
+            <div class="sub-nav">
+                <button class="sub-btn active" onclick="filterTopic('anatomi', 'all')">Tümü</button>
+                <button class="sub-btn" onclick="filterTopic('anatomi', 'terminoloji')">Anatomik Düzlemler</button>
+                <button class="sub-btn" onclick="filterTopic('anatomi', 'kardiyo')">Kardiyovasküler</button>
+                <button class="sub-btn" onclick="filterTopic('anatomi', 'noroloji')">Nöroanatomi</button>
+                <button class="sub-btn" onclick="filterTopic('anatomi', 'solunum')">Solunum & Sindirim</button>
+            </div>
+
+            <div class="medical-grid" id="anatomi-grid">
+                <!-- Kart 1 -->
+                <article class="med-card" data-category="terminoloji">
+                    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80" alt="Anatomik Düzlemler">
+                    <div class="med-body">
+                        <span class="tag-blue">Temel Anatomi</span>
+                        <h3>Anatomik Pozisyon, Eksenler ve Düzlemler (Plana Anatomica)</h3>
+                        <p><strong>Anatomik Duruş:</strong> Ayakta dik, baş ve gözler karşıya bakar, kollar yanlarda sarkık ve avuç içleri öne (supinasyon) dönük pozisyondur.</p>
+                        <ul>
+                            <li><strong>Planum Sagittale (Medianum):</strong> Vücudu sağ (dexter) ve sol (sinister) olmak üzere iki eşit yarıya böler.</li>
+                            <li><strong>Planum Frontale (Coronale):</strong> Vücudu ön (anterior/ventral) ve arka (posterior/dorsal) kısımlara ayırır.</li>
+                            <li><strong>Planum Transversum (Horizontale):</strong> Vücudu üst (superior/kranial) ve alt (inferior/kaudal) parçalara böler.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-user-doctor"></i> Klinik İpucu:</strong> BT (Bilgisayarlı Tomografi) ve MR kesitleri aksi belirtilmedikçe aksiyel (transvers) düzlemde, hastanın ayak ucundan bakılıyormuş gibi değerlendirilir.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kart 2 -->
+                <article class="med-card" data-category="kardiyo">
+                    <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=600&q=80" alt="Kalp Anatomisi">
+                    <div class="med-body">
+                        <span class="tag-green">Dolaşım Sistemi</span>
+                        <h3>Cor (Kalp) Anatomisi ve Koroner Dolaşım</h3>
+                        <p>Mediastinum medium içerisinde, 2/3'ü orta hattın solunda yer alan fibro-müsküler bir organdır. Dıştan içe <strong>Pericardium, Myocardium ve Endocardium</strong> tabakalarından oluşur.</p>
+                        <ul>
+                            <li><strong>Kapaklar:</strong> Sağ atriyoventriküler kapak <em>Valva tricuspidalis</em>, sol atriyoventriküler kapak <em>Valva mitralis (bicuspidalis)</em> adını alır.</li>
+                            <li><strong>Koroner Arterler:</strong> Aorta ascendens'in ilk dalları olan <em>A. coronaria dextra (RCA)</em> ve <em>A. coronaria sinistra (LCA -> LAD + Cx)</em> kalbi diyastolde besler.</li>
+                            <li><strong>İleti Sistemi:</strong> Nodus sinuatrialis (Keith-Flack) -> Nodus atrioventricularis (Aschoff-Tawara) -> Fasciculus atrioventricularis (His demeti) -> Purkinje lifleri.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-user-doctor"></i> Klinik İpucu:</strong> LAD (Left Anterior Descending) arter tıkanıklığı "Dul Bırakan" (Widow-maker) enfarktüs olarak bilinir ve sol ventrikül ön duvarını etkiler.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kart 3 -->
+                <article class="med-card" data-category="noroloji">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Beyin Anatomisi">
+                    <div class="med-body">
+                        <span class="tag-blue">Nöroanatomi</span>
+                        <h3>Santral Sinir Sistemi (Systema Nervosum Centrale)</h3>
+                        <p>Encephalon (Beyin) ve Medulla spinalis'ten (Omurilik) oluşur. Dıştan içe <strong>Dura mater, Arachnoidea mater ve Pia mater</strong> (meninksler) ile çevrilidir.</p>
+                        <ul>
+                            <li><strong>Lobus Frontalis:</strong> Primer motor korteks (Gyrus precentralis - Brodmann 4) ve motor konuşma merkezi (Broca - 44,45) buradadır.</li>
+                            <li><strong>Lobus Temporalis:</strong> Primer işitme merkezi (Heschl girusu) ve duyusal konuşma merkezi (Wernicke - 22) yer alır.</li>
+                            <li><strong>Willis Poligonu (Circulus Arteriosus Cerebri):</strong> A. carotis interna ve A. basilaris dallarının beyin tabanında oluşturduğu hayati anastomoz halkasıdır.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-user-doctor"></i> Klinik İpucu:</strong> Lomber ponksiyon (BOS alımı), yetişkinlerde medulla spinalis L1-L2 seviyesinde (Conus medullaris) sonlandığı için güvenli bölge olan <strong>L3-L4 veya L4-L5</strong> aralığından yapılır.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Kart 4 -->
+                <article class="med-card" data-category="solunum">
+                    <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80" alt="Solunum ve Sindirim">
+                    <div class="med-body">
+                        <span class="tag-green">Visseral Anatomi</span>
+                        <h3>Pulmones (Akciğerler) ve Hepar (Karaciğer)</h3>
+                        <p><strong>Sağ Akciğer (Pulmo dexter):</strong> Fissura obliqua ve fissura horizontalis ile 3 loba ayrılır. <strong>Sol Akciğer (Pulmo sinister):</strong> Sadece fissura obliqua ile 2 loba ayrılır ve kalp çentiği (Incisura cardiaca) içerir.</p>
+                        <ul>
+                            <li><strong>Aspirasyon Riski:</strong> Bronchus principalis dexter daha geniş, kısa ve dik olduğu için yabancı cisimler çoğunlukla sağ akciğere kaçar.</li>
+                            <li><strong>Karaciğer (Hepar):</strong> Sağ hipokondriyak bölgede yer alır. V. portae hepatis (%75) ve A. hepatica propria (%25) ile çift kanlanmaya sahiptir.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-user-doctor"></i> Klinik İpucu:</strong> McBurney noktası (Spina iliaca anterior superior ile göbek arasındaki çizginin dış 1/3'ü) akut apandisitte hassasiyetin en yoğun olduğu yerdir.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. SEKME: FİZYOLOJİ (MEKANİZMALAR VE FORMÜLLER) -->
+        <section id="tab-fizyoloji" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-dna"></i> Tıbbi Fizyoloji ve Homeostatik Mekanizmalar</h2>
+                <p>Hücresel transport, aksiyon potansiyeli, kardiyak hemodinami ve renal fizyoloji mekanizmaları.</p>
+            </div>
+
+            <div class="medical-grid">
+                <article class="med-card">
+                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" alt="Hücre Fizyolojisi">
+                    <div class="med-body">
+                        <span class="tag-blue">Hücre & Sinir Fizyolojisi</span>
+                        <h3>Dinlenim Zar Potansiyeli ve Aksiyon Potansiyeli</h3>
+                        <p>Nöronlarda dinlenim zar potansiyeli yaklaşık <strong>-70 mV</strong>'tur. Bu potansiyelin korunmasında <strong>Na⁺/K⁺-ATPaz pompası</strong> (3 Na⁺ dışarı, 2 K⁺ içeri) kritik rol oynar.</p>
+                        <ul>
+                            <li><strong>Depolarizasyon:</strong> Eşik değer (-55 mV) aşıldığında voltaj kapılı Na⁺ kanalları hızla açılır ve hücre içine Na⁺ girişi olur (+35 mV'a kadar çıkar).</li>
+                            <li><strong>Repolarizasyon:</strong> Na⁺ kanalları inaktive olurken voltaj kapılı K⁺ kanalları açılır ve K⁺ hücre dışına çıkar.</li>
+                            <li><strong>Hiperpolarizasyon:</strong> K⁺ kanallarının yavaş kapanması sonucu zar potansiyelinin -85 mV seviyelerine inmesidir.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-flask"></i> Klinik İpucu:</strong> Lokal anestezikler (Lidokain vb.) voltaj kapılı Na⁺ kanallarını bloke ederek depolarizasyonu ve ağrı iletimini durdurur.
+                        </div>
+                    </div>
+                </article>
+
+                <article class="med-card">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=600&q=80" alt="Kardiyak Fizyoloji">
+                    <div class="med-body">
+                        <span class="tag-green">Kardiyovasküler Fizyoloji</span>
+                        <h3>Kardiyak Debi (CO) ve Frank-Starling Yasası</h3>
+                        <p>Kalbin bir dakikada pompaladığı kan hacmine <strong>Kardiyak Debi (Cardiac Output)</strong> denir. Sağlıklı bir yetişkinde ortalama 5 L/dk'dır.</p>
+                        <ul>
+                            <li><strong>Formül:</strong> CO = Atım Hacmi (Stroke Volume ~70 mL) × Kalp Hızı (Heart Rate ~72 atım/dk).</li>
+                            <li><strong>Frank-Starling Yasası:</strong> Diyastol sonunda ventriküle ne kadar çok kan dönerse (Preload), miyokard lifleri o kadar gerilir ve sistolde daha güçlü kasılır.</li>
+                            <li><strong>Ortalama Arter Basıncı (MAP):</strong> Diyastolik Basınç + 1/3 (Sistolik Basınç - Diyastolik Basınç). Organ perfüzyonu için MAP ≥ 65 mmHg olmalıdır.</li>
+                        </ul>
+                        <div class="clinical-note">
+                            <strong><i class="fa-solid fa-flask"></i> Klinik İpucu:</strong> S1 kalp sesi mitral ve triküspit kapakların kapanmasıyla (sistol başlangıcı), S2 kalp sesi ise aort ve pulmoner kapakların kapanmasıyla (diyastol başlangıcı) oluşur.
+                        </div>
+                    </div>
+                </article>
+
+                <article class="med-card">
+                    <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=600&q=80" alt="Renal Fizyoloji">
+                    <div class="med-body">
+                        <span class="tag-blue">Renal & Solunum Fizyolojisi</span>
+                        <h3>Glomerüler Filtrasyon Hızı (GFR) ve Asit-Baz Dengesi</h3>
+                        <p>Böbreğin fonksiyonel birimi <strong>Nefron</strong>'dur. Sağlıklı bir bireyde GFR dakikada <strong>125 mL (günde 180 Litre)</strong> civarındadır.</p>
+                        <ul>
+                            <li><strong>RAAS Sistemi:</strong> Kan basıncı düştüğünde jukstaglomerüler hücrelerden <em>Renin</em> salgılanır; Anjiyotensin II vazokonstriksiyon yaparken <em>Aldosteron</em> Na⁺ ve su tutulumunu artırır.</li>
+                            <li><strong>Arteriyel Kan Gazı (AKG) Normalleri:</strong> pH: 7.35 - 7.45 | PaCO₂: 35 - 45 mmHg | HCO₃⁻: 22 - 26 mEq/L.</li>
+                            <li><strong>Oksihemoglobin Dissosiasyon Eğrisi:</strong> pH düşüşü (asidoz), CO₂ artışı, sıcaklık artışı ve 2,3-BPG artışı eğriyi <strong>sağa kaydırarak</strong> dokulara O₂ bırakılmasını kolaylaştırır (Bohr Etkisi).</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. SEKME: CANLI GÖSTERİM (3D İNSAN VÜCUDU VE ORGAN İNCELEME MOTORU) -->
+        <section id="tab-canli" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-cube"></i> Canlı 3D Anatomi Atlası & Organ İnceleme Laboratuvarı</h2>
+                <p>3D İnsan modeli üzerinde fare ile <strong>360° döndürün, yakınlaştırın</strong> ve incelemek istediğiniz organın üzerine tıklayın!</p>
+            </div>
+
+            <div class="studio-3d-wrapper">
+                <!-- SOL: 3D İNSAN VÜCUDU SAHNESİ -->
+                <div class="canvas-panel">
+                    <div class="canvas-toolbar">
+                        <span class="live-badge"><i class="fa-solid fa-circle"></i> CANLI 3D MOTOR</span>
+                        <div class="organ-quick-select">
+                            <button onclick="selectOrganByName('beyin')">Beyin</button>
+                            <button onclick="selectOrganByName('kalp')">Kalp</button>
+                            <button onclick="selectOrganByName('akciger')">Akciğerler</button>
+                            <button onclick="selectOrganByName('karaciger')">Karaciğer</button>
+                            <button onclick="selectOrganByName('mide')">Mide</button>
+                            <button onclick="selectOrganByName('bobrek')">Böbrekler</button>
+                        </div>
+                        <button class="reset-cam-btn" onclick="resetCamera()"><i class="fa-solid fa-rotate-right"></i> Sıfırla</button>
+                    </div>
+                    <div id="three-body-container"></div>
+                    <div class="canvas-help">
+                        <i class="fa-solid fa-computer-mouse"></i> Sol Tık + Sürükle: Döndür | Tekerlek: Yakınlaştır/Uzaklaştır | Organa Tıkla: İzole 3D & Terimler
+                    </div>
+                </div>
+
+                <!-- SAĞ: SEÇİLEN ORGANIN İZOLE 3D GÖRÜNÜMÜ VE TIBBİ TERİMLERİ -->
+                <div class="inspector-panel">
+                    <div class="isolated-organ-box">
+                        <div class="iso-header">
+                            <span id="iso-organ-title">Organ Seçilmedi (Kalp Önizleme)</span>
+                            <span class="iso-hint">İzole 3D Görünüm (Döndürülebilir)</span>
+                        </div>
+                        <div id="three-organ-container"></div>
+                    </div>
+
+                    <div class="organ-details-card" id="organ-info-panel">
+                        <h3 id="org-name">Cor (Kalp) - Kardiyovasküler Merkez</h3>
+                        <p class="latin-sub" id="org-latin">Latince: Cor | Sistem: Systema Cardiovasculare</p>
+                        <p id="org-desc">Vücut üzerindeki herhangi bir organa tıklayarak anatomik lokasyonunu, komşuluklarını, histolojik yapısını ve vize/final terimlerini burada görüntüleyebilirsiniz.</p>
+                        
+                        <h4><i class="fa-solid fa-list-check"></i> Temel Anatomik & Fizyolojik Terimler:</h4>
+                        <ul id="org-terms" class="terms-list">
+                            <li><strong>Myocardium:</strong> Kalbin kasılmadan sorumlu çizgili fakat istemsiz çalışan kas tabakası.</li>
+                            <li><strong>Nodus Sinuatrialis (SA):</strong> Kalbin doğal pacemaker'ı (uyarı odağı), dakikada 60-100 impuls üretir.</li>
+                            <li><strong>Valva Mitralis:</strong> Sol atriyum ile sol ventrikül arasındaki biküspit kapak.</li>
+                            <li><strong>Systole / Diastole:</strong> Ventriküllerin kasılma (ejeksiyon) ve gevşeme (dolum) fazları.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SEKME: SORU & CEVAP (500 SORULUK DİNAMİK SINAV MOTORU) -->
+        <section id="tab-sinav" class="tab-content">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-stethoscope"></i> BioCheck Akıllı Sınav Simülatörü (500 Soru Havuzu)</h2>
+                <p>Sistemdeki 500 özgün Tıp/Hemşirelik sorusu arasından rastgele oluşturulan vize/final provası.</p>
+            </div>
+
+            <!-- SINAV AYAR EKRANI -->
+            <div id="quiz-setup-card" class="quiz-box">
+                <div class="quiz-setup-header">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h3>Sınav Parametrelerini Belirleyin</h3>
+                    <p>Soru havuzunda aktif <strong>500 adet</strong> anatomi ve fizyoloji sorusu hazır durumdadır.</p>
+                </div>
+
+                <div class="setup-controls">
+                    <div class="control-group">
+                        <label for="question-count">Soru Sayısı Seçin (10 - 50 Soru):</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="question-count" min="10" max="50" value="20" oninput="document.getElementById('q-count-val').innerText = this.value">
+                            <span class="range-val"><strong id="q-count-val">20</strong> Soru</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="exam-duration">Sınav Süresi Seçin (10 - 30 Dakika):</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="exam-duration" min="10" max="30" value="15" oninput="document.getElementById('time-val').innerText = this.value">
+                            <span class="range-val"><strong id="time-val">15</strong> Dakika</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="exam-category">Konu Kapsamı:</label>
+                        <select id="exam-category">
+                            <option value="all">Karma (Anatomi + Fizyoloji - 500 Soru Havuzu)</option>
+                            <option value="Anatomi">Sadece Anatomi</option>
+                            <option value="Fizyoloji">Sadece Fizyoloji</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-primary start-exam-btn" onclick="startQuiz()">
+                    <i class="fa-solid fa-play"></i> Sınavı Başlat
+                </button>
+            </div>
+
+            <!-- AKTİF SINAV EKRANI -->
+            <div id="quiz-active-card" class="quiz-box hidden">
+                <div class="quiz-top-bar">
+                    <div class="q-progress">Soru: <strong id="current-q-num">1</strong> / <span id="total-q-num">20</span></div>
+                    <div class="q-category-badge" id="current-q-cat">Anatomi</div>
+                    <div class="q-timer"><i class="fa-solid fa-clock"></i> Kalan Süre: <strong id="timer-display">15:00</strong></div>
+                </div>
+
+                <div class="question-area">
+                    <h3 id="question-text">Soru metni yükleniyor...</h3>
+                    <div class="options-list" id="options-container"></div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button class="btn-secondary" onclick="prevQuestion()" id="prev-btn"><i class="fa-solid fa-arrow-left"></i> Önceki</button>
+                    <button class="btn-primary" onclick="nextQuestion()" id="next-btn">Sonraki <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn-finish" onclick="finishQuiz()" id="finish-btn"><i class="fa-solid fa-flag-checkered"></i> Sınavı Bitir</button>
+                </div>
+            </div>
+
+            <!-- SINAV SONUÇ EKRANI -->
+            <div id="quiz-result-card" class="quiz-box hidden">
+                <div class="result-summary">
+                    <i class="fa-solid fa-award result-icon"></i>
+                    <h2>Sınav Tamamlandı!</h2>
+                    <div class="score-circle">
+                        <span id="score-percent">85</span>%
+                    </div>
+                    <p id="result-stats">20 soruda 17 Doğru, 3 Yanlış</p>
+                    <button class="btn-primary" onclick="resetQuiz()"><i class="fa-solid fa-rotate"></i> Yeni Sınav Oluştur</button>
+                </div>
+                <div id="review-container" class="review-list"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 <strong>BioCheck</strong> - Anatomi & Fizyoloji Eğitim Platformu</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+<script>
+(function () {
+  function setActiveTab(tabName) {
+    var sections = document.querySelectorAll('section.tab-content');
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].style.display = 'none';
+      sections[i].classList.remove('active');
+    }
+
+    var target = document.getElementById('tab-' + tabName);
+    if (target) {
+      target.style.display = 'block';
+      target.classList.add('active');
+    }
+
+    var buttons = document.querySelectorAll('.nav-btn');
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.remove('active');
+      if (buttons[j].getAttribute('data-tab') === tabName) {
+        buttons[j].classList.add('active');
+      }
+    }
+
+    if (tabName === 'canli' && typeof onWindowResize === 'function') {
+      setTimeout(onWindowResize, 120);
+    }
+  }
+
+  window.switchTab = setActiveTab;
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-tab]') : null;
+    if (btn) {
+      e.preventDefault();
+      setActiveTab(btn.getAttribute('data-tab'));
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var sceneReady = false;
+
+  function start3D() {
+    var bodyEl = document.getElementById('three-body-container');
+    var isoEl = document.getElementById('three-organ-container');
+    if (!bodyEl || !isoEl) return;
+
+    if (typeof THREE === 'undefined') {
+      bodyEl.innerHTML = '<p style="color:#fff;padding:24px;">Three.js kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenileyin.</p>';
+      return;
+    }
+
+    var w1 = bodyEl.getBoundingClientRect().width || 650;
+    var h1 = bodyEl.getBoundingClientRect().height || 540;
+    var w2 = isoEl.getBoundingClientRect().width || 380;
+    var h2 = isoEl.getBoundingClientRect().height || 230;
+
+    if (w1 < 50) w1 = 650;
+    if (h1 < 50) h1 = 540;
+    if (w2 < 50) w2 = 380;
+    if (h2 < 50) h2 = 230;
+
+    bodyEl.innerHTML = '';
+    isoEl.innerHTML = '';
+
+    var organs = {
+      beyin: {
+        title: 'Encephalon (Beyin)',
+        latin: 'Latince: Encephalon | Sistem: Systema Nervosum Centrale',
+        color: 0xf472b6,
+        desc: 'Cavitas cranii içinde bulunan, bilinç, motor kontrol, duyu ve bilişsel işlevlerin merkezi olan organdır.',
+        terms: [
+          'Cortex cerebri: Gri cevherden oluşan dış tabaka.',
+          'Corpus callosum: Sağ ve sol hemisferleri bağlayan komissür.',
+          'Cerebellum: Denge ve motor koordinasyon merkezi.',
+          'Truncus encephali: Mesencephalon, pons ve medulla oblongata.'
+        ],
+        makeGeo: function () { return new THREE.SphereGeometry(0.8, 28, 28); }
+      },
+      kalp: {
+        title: 'Cor (Kalp)',
+        latin: 'Latince: Cor | Sistem: Systema Cardiovasculare',
+        color: 0xef4444,
+        desc: 'Mediastinum medium içinde yer alan, pulmoner ve sistemik dolaşıma kan pompalayan kaslı organdır.',
+        terms: [
+          'Myocardium: Kasılmadan sorumlu orta kas tabakası.',
+          'Nodus sinuatrialis (SA): Doğal pacemaker (uyarı odağı).',
+          'Valva mitralis: Sol atriyum ve sol ventrikül arasındaki kapak.',
+          'Systole / Diastole: Kasılma ve gevşeme evreleri.'
+        ],
+        makeGeo: function () { return new THREE.OctahedronGeometry(0.82, 3); }
+      },
+      akciger: {
+        title: 'Pulmones (Akciğerler)',
+        latin: 'Latince: Pulmo Dexter & Sinister | Sistem: Systema Respiratorium',
+        color: 0x38bdf8,
+        desc: 'Alveol düzeyinde O₂ ve CO₂ gaz değişimini sağlayan, plevra keseleri içindeki solunum organlarıdır.',
+        terms: [
+          'Alveoli pulmonales: Gaz değişiminin gerçekleştiği kesecikler.',
+          'Surfactans: Tip II hücrelerce üretilen yüzey gerilimi azaltıcı.',
+          'Pleura visceralis & parietalis: Akciğeri saran seröz zarlar.',
+          'Diaphragma: Ana inspirasyon kası (N. phrenicus).'
+        ],
+        makeGeo: function () { return new THREE.SphereGeometry(0.75, 24, 24); }
+      },
+      karaciger: {
+        title: 'Hepar (Karaciğer)',
+        latin: 'Latince: Hepar | Sistem: Systema Digestorium',
+        color: 0xb45309,
+        desc: 'Metabolizma, safra üretimi, glikojen depolama ve detoksifikasyonda görevli en büyük bez organdır.',
+        terms: [
+          'Vena portae hepatis: Sindirim kanalından portal kanı getirir.',
+          'Ductus choledochus: Safrayı duodenuma taşıyan kanal.',
+          'Kupffer hücreleri: Sinüzoidlerdeki makrofajlar.',
+          'Lobuli hepatici: Karaciğerin yapısal birim lobülleri.'
+        ],
+        makeGeo: function () { return new THREE.ConeGeometry(0.82, 1.15, 24); }
+      },
+      mide: {
+        title: 'Gaster (Mide)',
+        latin: 'Latince: Gaster | Sistem: Systema Digestorium',
+        color: 0xf59e0b,
+        desc: 'Özofagus ile duodenum arasında yer alan, HCl ve pepsinojen ile sindirimi sürdüren organdır.',
+        terms: [
+          'Cellulae parietales: HCl ve intrensek faktör salgılar.',
+          'Cellulae principales: Pepsinojen salgılar.',
+          'Gastrin: Mide asit salgısını uyaran hormon.',
+          'Pylorus: Mide çıkışındaki sfinkter bölgesi.'
+        ],
+        makeGeo: function () { return new THREE.TorusGeometry(0.52, 0.25, 16, 28, Math.PI * 1.3); }
+      },
+      bobrek: {
+        title: 'Renes (Böbrekler)',
+        latin: 'Latince: Ren Dexter & Sinister | Sistem: Systema Urinarium',
+        color: 0x10b981,
+        desc: 'Retroperitoneal bölgede yer alan, kanı süzerek idrar oluşturan ve homeostaziyi koruyan organlardır.',
+        terms: [
+          'Nephron: Böbreğin fonksiyonel süzme birimi.',
+          'Glomerulus: Filtrasyonun başladığı kapiller yumak.',
+          'Erythropoietinum (EPO): Eritropoezi uyaran hormon.',
+          'Systema RAAS: Kan basıncı ve sodyum/su dengesi.'
+        ],
+        makeGeo: function () { return new THREE.SphereGeometry(0.68, 24, 24); }
+      }
+    };
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, w1 / h1, 0.1, 100);
+    camera.position.set(0, 1.1, 5.2);
+
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(w1, h1);
+    bodyEl.appendChild(renderer.domElement);
+
+    var controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, renderer.domElement) : null;
+    if (controls) {
+      controls.enableDamping = true;
+      controls.target.set(0, 0.85, 0);
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    var light = new THREE.DirectionalLight(0xffffff, 1.1);
+    light.position.set(4, 8, 6);
+    scene.add(light);
+
+    var bodyMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 });
+    var wireMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.14 });
+    var bodyParts = [
+      [new THREE.SphereGeometry(0.4, 20, 20), [0, 2.25, 0]],
+      [new THREE.CylinderGeometry(0.17, 0.2, 0.28, 16), [0, 1.78, 0]],
+      [new THREE.CylinderGeometry(0.6, 0.46, 1.65, 20), [0, 0.85, 0]],
+      [new THREE.CylinderGeometry(0.13, 0.1, 1.35, 14), [-0.78, 0.9, 0]],
+      [new THREE.CylinderGeometry(0.13, 0.1, 1.35, 14), [0.78, 0.9, 0]],
+      [new THREE.CylinderGeometry(0.2, 0.14, 1.75, 14), [-0.25, -0.9, 0]],
+      [new THREE.CylinderGeometry(0.2, 0.14, 1.75, 14), [0.25, -0.9, 0]]
+    ];
+    bodyParts.forEach(function (item) {
+      var m = new THREE.Mesh(item[0], bodyMat);
+      var w = new THREE.Mesh(item[0], wireMat);
+      m.position.set(item[1][0], item[1][1], item[1][2]);
+      w.position.set(item[1][0], item[1][1], item[1][2]);
+      scene.add(m);
+      scene.add(w);
+    });
+
+    var isoScene = new THREE.Scene();
+    var isoCamera = new THREE.PerspectiveCamera(45, w2 / h2, 0.1, 50);
+    isoCamera.position.set(0, 0, 2.6);
+    var isoRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    isoRenderer.setSize(w2, h2);
+    isoEl.appendChild(isoRenderer.domElement);
+
+    var isoControls = THREE.OrbitControls ? new THREE.OrbitControls(isoCamera, isoRenderer.domElement) : null;
+    if (isoControls) isoControls.enableDamping = true;
+
+    isoScene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    var isoLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    isoLight.position.set(3, 5, 4);
+    isoScene.add(isoLight);
+
+    var isoMesh = null;
+    var organMeshes = [];
+
+    function addOrgan(key, geo, pos, scale) {
+      var info = organs[key];
+      var mat = new THREE.MeshStandardMaterial({
+        color: info.color,
+        roughness: 0.35,
+        emissive: info.color,
+        emissiveIntensity: 0.25
+      });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.scale.set(scale[0], scale[1], scale[2]);
+      mesh.userData.organKey = key;
+      scene.add(mesh);
+      organMeshes.push(mesh);
+    }
+
+    addOrgan('beyin', new THREE.SphereGeometry(0.3, 20, 20), [0, 2.28, 0], [1, 0.85, 1.1]);
+    addOrgan('kalp', new THREE.OctahedronGeometry(0.19, 2), [0.08, 1.25, 0.12], [0.9, 1.15, 0.9]);
+    addOrgan('akciger', new THREE.SphereGeometry(0.25, 18, 18), [-0.25, 1.22, 0], [0.7, 1.35, 0.75]);
+    addOrgan('akciger', new THREE.SphereGeometry(0.25, 18, 18), [0.25, 1.22, 0], [0.7, 1.35, 0.75]);
+    addOrgan('karaciger', new THREE.ConeGeometry(0.26, 0.42, 16), [-0.18, 0.75, 0.1], [1.15, 0.7, 0.8]);
+    addOrgan('mide', new THREE.TorusGeometry(0.15, 0.08, 12, 20, Math.PI * 1.2), [0.18, 0.7, 0.1], [1, 1.1, 1]);
+    addOrgan('bobrek', new THREE.SphereGeometry(0.11, 16, 16), [-0.22, 0.38, -0.14], [0.85, 1.3, 0.75]);
+    addOrgan('bobrek', new THREE.SphereGeometry(0.11, 16, 16), [0.22, 0.38, -0.14], [0.85, 1.3, 0.75]);
+
+    window.selectOrganByName = function (key) {
+      var info = organs[key];
+      if (!info) return;
+
+      organMeshes.forEach(function (m) {
+        m.material.emissiveIntensity = m.userData.organKey === key ? 0.85 : 0.2;
+      });
+
+      var tEl = document.getElementById('iso-organ-title');
+      var nEl = document.getElementById('org-name');
+      var lEl = document.getElementById('org-latin');
+      var dEl = document.getElementById('org-desc');
+      var ulEl = document.getElementById('org-terms');
+
+      if (tEl) tEl.textContent = info.title;
+      if (nEl) nEl.textContent = info.title;
+      if (lEl) lEl.textContent = info.latin;
+      if (dEl) dEl.textContent = info.desc;
+      if (ulEl) {
+        ulEl.innerHTML = info.terms.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      }
+
+      if (isoMesh) isoScene.remove(isoMesh);
+      isoMesh = new THREE.Mesh(
+        info.makeGeo(),
+        new THREE.MeshStandardMaterial({ color: info.color, roughness: 0.3 })
+      );
+      isoScene.add(isoMesh);
+    };
+
+    window.resetCamera = function () {
+      camera.position.set(0, 1.1, 5.2);
+      if (controls) controls.target.set(0, 0.85, 0);
+    };
+
+    var raycaster = new THREE.Raycaster();
+    var pointer = new THREE.Vector2();
+    renderer.domElement.addEventListener('click', function (ev) {
+      var rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      var hits = raycaster.intersectObjects(organMeshes);
+      if (hits.length > 0 && hits[0].object.userData.organKey) {
+        window.selectOrganByName(hits[0].object.userData.organKey);
+      }
+    });
+
+    window.selectOrganByName('kalp');
+
+    function loop() {
+      requestAnimationFrame(loop);
+      if (controls) controls.update();
+      if (isoControls) isoControls.update();
+      if (isoMesh) isoMesh.rotation.y += 0.01;
+      renderer.render(scene, camera);
+      isoRenderer.render(isoScene, isoCamera);
+    }
+    loop();
+    sceneReady = true;
+  }
+
+  function openTab(tabName) {
+    var sections = document.querySelectorAll('section.tab-content');
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].style.display = 'none';
+      sections[i].classList.remove('active');
+    }
+    var target = document.getElementById('tab-' + tabName);
+    if (target) {
+      target.style.display = 'block';
+      target.classList.add('active');
+    }
+    var buttons = document.querySelectorAll('.nav-btn');
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.remove('active');
+      if (buttons[j].getAttribute('data-tab') === tabName) {
+        buttons[j].classList.add('active');
+      }
+    }
+    if (tabName === 'canli' && !sceneReady) {
+      setTimeout(start3D, 80);
+    }
+  }
+
+  window.switchTab = openTab;
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-tab]') : null;
+    if (btn) {
+      e.preventDefault();
+      openTab(btn.getAttribute('data-tab'));
+    }
+  });
+})();
+</script>
+</html>
